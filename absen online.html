@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi PT Citra Abadi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .camera-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f0f0f0;
+            border: 2px dashed #ddd;
+        }
+
+        #video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #45a049, #4CAF50);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .captured-image {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #capturedImg {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .attendance-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .attendance-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .attendance-item:last-child {
+            border-bottom: none;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .attendance-time {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .result-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .result-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .result-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .face-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 3px solid #4CAF50;
+            border-radius: 10px;
+            width: 200px;
+            height: 200px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖥️ Absensi PT Citra Abadi</h1>
+            <p>Selalu Absen Dan Tepat Waktu Itu Baik</p>
+        </div>
+
+        <div class="main-content">
+            <div class="camera-section">
+                <h2 class="section-title">📷 Kamera Absen</h2>
+                
+                <div class="video-container">
+                    <video id="video" autoplay playsinline></video>
+                    <div class="camera-overlay" id="cameraOverlay">
+                        <div>
+                            <p>Kamera sedang dimuat...</p>
+                            <p>Izinkan akses kamera untuk melanjutkan</p>
+                        </div>
+                    </div>
+                    <div class="face-overlay" id="faceOverlay"></div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" onclick="startCamera()">📸 Mulai Kamera</button>
+                    <button class="btn btn-secondary" onclick="captureFace()">👤 Ambil Foto Wajah</button>
+                    <button class="btn btn-danger" onclick="stopCamera()">⏹️ Stop Kamera</button>
+                </div>
+
+                <div class="captured-image">
+                    <img id="capturedImg" alt="Foto wajah yang diambil untuk absen" style="display: none;">
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Memproses pengenalan wajah...</p>
+                </div>
+
+                <div class="result-message" id="resultMessage"></div>
+            </div>
+
+            <div class="info-section">
+                <h2 class="section-title">📋 Form Absensi</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" class="form-input" placeholder="Masukkan nama lengkap Anda">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="nip">NIP / ID Karyawan</label>
+                    <input type="text" id="nip" class="form-input" placeholder="Masukkan NIP atau ID">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="departemen">Departemen</label>
+                    <select id="departemen" class="form-input">
+                        <option value="">Pilih Departemen</option>
+                        <option value="IT">IT</option>
+                        <option value="HRD">HRD</option>
+                        <option value="Keuangan">Keuangan</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Produksi">Produksi</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="keterangan">Keterangan</label>
+                    <select id="keterangan" class="form-input">
+                        <option value="Masuk">Masuk</option>
+                        <option value="Pulang">Pulang</option>
+                        <option value="Izin">Izin</option>
+                        <option value="Sakit">Sakit</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" onclick="submitAbsen()" style="width: 100%;">
+                    ✅ Submit Absensi
+                </button>
+
+                <div class="attendance-list" id="attendanceList">
+                    <div class="attendance-item">
+                        <div class="user-avatar">A</div>
+                        <div class="user-info">
+                            <div class="user-name">Bagas Tresna Afandi</div>
+                            <div class="attendance-time">08:00 - 12 Sep 2025</div>
+                        </div>
+                        <div class="status-badge status-success">MASUK</div>
+                    </div>
+                    <div class="attendance-item">
+                        <div class="user-avatar">B</div>
+                        <div class="user-info">
+                            <div class="user-name">Taufikurahman Ardiyansyah Zulkarnain</div>
+                            <div class="attendance-time">08:15 - 12 Sep 2025</div>
+                        </div>
+                        <div class="status-badge status-success">MASUK</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let stream = null;
+        let capturedImageData = null;
+
+        // Inisialisasi kamera saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', function() {
+            startCamera();
+        });
+
+        // Fungsi untuk memulai kamera
+        async function startCamera() {
+            try {
+                const video = document.getElementById('video');
+                const overlay = document.getElementById('cameraOverlay');
+                const faceOverlay = document.getElementById('faceOverlay');
+
+                // Hentikan stream sebelumnya jika ada
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                }
+
+                // Dapatkan akses ke kamera
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        width: 640, 
+                        height: 480,
+                        facingMode: 'user' // Gunakan kamera depan
+                    } 
+                });
+
+                video.srcObject = stream;
+                overlay.style.display = 'none';
+                faceOverlay.style.display = 'block';
+
+                // Tambahkan deteksi wajah sederhana (visual only)
+                detectFacePresence();
+
+            } catch (error) {
+                console.error('Error mengakses kamera:', error);
+                document.getElementById('cameraOverlay').innerHTML = 
+                    '<p>Error: Tidak dapat mengakses kamera</p><p>Pastikan izin kamera sudah diberikan</p>';
+            }
+        }
+
+        // Fungsi untuk mendeteksi keberadaan wajah (visual effect only)
+        function detectFacePresence() {
+            const video = document.getElementById('video');
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const faceOverlay = document.getElementById('faceOverlay');
+
+            function checkFace() {
+                if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                    
+                    // Simulasi deteksi wajah (dalam real implementation, gunakan library face detection)
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const brightness = calculateBrightness(imageData);
+                    
+                    // Jika brightness cukup (wajah terdeteksi), ubah warna border
+                    if (brightness > 100) {
+                        faceOverlay.style.borderColor = '#4CAF50';
+                    } else {
+                        faceOverlay.style.borderColor = '#ff9800';
+                    }
+                }
+                requestAnimationFrame(checkFace);
+            }
+            checkFace();
+        }
+
+        // Fungsi utilitas untuk menghitung brightness (simulasi sederhana)
+        function calculateBrightness(imageData) {
+            let total = 0;
+            const data = imageData.data;
+            for (let i = 0; i < data.length; i += 4) {
+                total += (data[i] + data[i + 1] + data[i + 2]) / 3;
+            }
+            return total / (data.length / 4);
+        }
+
+        // Fungsi untuk mengambil foto wajah
+        function captureFace() {
+            const video = document.getElementById('video');
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const capturedImg = document.getElementById('capturedImg');
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            capturedImageData = canvas.toDataURL('image/jpeg');
+            capturedImg.src = capturedImageData;
+            capturedImg.style.display = 'block';
+
+            // Tampilkan pesan sukses
+            showResult('Foto wajah berhasil diambil! Silakan submit absensi.', 'success');
+        }
+
+        // Fungsi untuk menghentikan kamera
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+                
+                const video = document.getElementById('video');
+                const overlay = document.getElementById('cameraOverlay');
+                const faceOverlay = document.getElementById('faceOverlay');
+                
+                video.srcObject = null;
+                overlay.style.display = 'flex';
+                faceOverlay.style.display = 'none';
+                
+                showResult('Kamera dihentikan.', 'info');
+            }
+        }
+
+        // Fungsi untuk submit absensi
+        function submitAbsen() {
+            const nama = document.getElementById('nama').value;
+            const nip = document.getElementById('nip').value;
+            const departemen = document.getElementById('departemen').value;
+            const keterangan = document.getElementById('keterangan').value;
+
+            // Validasi form
+            if (!nama || !nip || !departemen) {
+                showResult('Harap lengkapi semua data form!', 'error');
+                return;
+            }
+
+            if (!capturedImageData) {
+                showResult('Harap ambil foto wajah terlebih dahulu!', 'error');
+                return;
+            }
+
+            // Tampilkan loading
+            document.getElementById('loading').style.display = 'block';
+
+            // Simulasi proses pengenalan wajah (dalam real implementation, kirim ke server)
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                
+                // Simulasi hasil pengenalan wajah berhasil
+                const isFaceRecognized = Math.random() > 0.3; // 70% success rate
+
+                if (isFaceRecognized) {
+                    // Tambahkan ke daftar absensi
+                    addToAttendanceList(nama, keterangan);
+                    showResult(`Absensi berhasil! Selamat ${keterangan.toLowerCase()}, ${nama}!`, 'success');
+                    
+                    // Reset form
+                    document.getElementById('nama').value = '';
+                    document.getElementById('nip').value = '';
+                    document.getElementById('departemen').value = '';
+                    document.getElementById('capturedImg').style.display = 'none';
+                    capturedImageData = null;
+                } else {
+                    showResult('Wajah tidak dikenali. Silakan coba lagi!', 'error');
+                }
+            }, 2000);
+        }
+
+        // Fungsi untuk menambah ke daftar absensi
+        function addToAttendanceList(nama, keterangan) {
+            const attendanceList = document.getElementById('attendanceList');
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            const dateString = now.toLocaleDateString('id-ID');
+
+            const attendanceItem = document.createElement('div');
+            attendanceItem.className = 'attendance-item';
+            attendanceItem.innerHTML = `
